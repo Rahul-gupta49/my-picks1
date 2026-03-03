@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Picks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#0f0f0f;color:#fff}
+.tabs{display:flex;justify-content:center;position:sticky;top:0;z-index:100;background:rgba(15,15,15,.97);backdrop-filter:blur(10px);padding:16px;border-bottom:1px solid rgba(255,255,255,.05)}
+.tab-btn{padding:12px 40px;border:none;cursor:pointer;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;transition:all .3s}
+.tab-btn.fitness.active{background:linear-gradient(135deg,#ff6b35,#f7c59f);color:#1a1a1a;border-radius:30px 0 0 30px}
+.tab-btn.fitness:not(.active){background:#1a1a1a;color:#555;border:1px solid #333;border-right:none;border-radius:30px 0 0 30px}
+.tab-btn.beauty:not(.active){background:#1a1a1a;color:#555;border:1px solid #333;border-left:none;border-radius:0 30px 30px 0}
+.tab-btn.beauty.active{background:linear-gradient(135deg,#f953c6,#b91d73);color:#fff;border-radius:0 30px 30px 0}
+.page{display:none}.page.active{display:block}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+.fitness-hero{background:linear-gradient(135deg,#1a1a1a,#2d1b00,#1a1a1a);padding:80px 20px 60px;text-align:center;position:relative;overflow:hidden}
+.fitness-hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse,rgba(255,107,53,.15),transparent 60%);animation:pulse 4s ease-in-out infinite}
+.beauty-hero{background:linear-gradient(135deg,#1a1a1a,#2d001a,#1a1a1a);padding:80px 20px 60px;text-align:center;position:relative;overflow:hidden}
+.beauty-hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse,rgba(249,83,198,.15),transparent 60%);animation:pulse 4s ease-in-out infinite}
+.tag{display:inline-block;padding:6px 20px;border-radius:20px;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;position:relative;z-index:1}
+.f-tag{background:rgba(255,107,53,.2);border:1px solid rgba(255,107,53,.4);color:#ff6b35}
+.b-tag{background:rgba(249,83,198,.15);border:1px solid rgba(249,83,198,.3);color:#f953c6}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(30px,5vw,60px);line-height:1.1;margin-bottom:20px;position:relative;z-index:1}
+.f-span{background:linear-gradient(135deg,#ff6b35,#f7c59f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.b-span{background:linear-gradient(135deg,#f953c6,#f7b2e0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-p{color:#aaa;font-size:15px;max-width:480px;margin:0 auto 20px;position:relative;z-index:1;line-height:1.7}
+.disclosure{font-size:11px;color:#444;position:relative;z-index:1}
+.section{padding:50px 20px;max-width:920px;margin:0 auto}
+.section-title{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.section-title h2{font-family:'Playfair Display',serif;font-size:24px;white-space:nowrap}
+.sline{flex:1;height:1px}
+.f-line{background:linear-gradient(90deg,rgba(255,107,53,.5),transparent)}
+.b-line{background:linear-gradient(90deg,rgba(249,83,198,.5),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:#1a1a1a;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px;transition:all .3s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;transform:scaleX(0);transition:transform .3s}
+.f-card::before{background:linear-gradient(90deg,#ff6b35,#f7c59f)}
+.b-card::before{background:linear-gradient(90deg,#f953c6,#b91d73)}
+.f-card:hover{border-color:rgba(255,107,53,.3);transform:translateY(-4px);box-shadow:0 20px 40px rgba(255,107,53,.1)}
+.b-card:hover{border-color:rgba(249,83,198,.3);transform:translateY(-4px);box-shadow:0 20px 40px rgba(249,83,198,.1)}
+.f-card:hover::before,.b-card:hover::before{transform:scaleX(1)}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.f-badge{background:rgba(255,107,53,.15);color:#ff6b35;border:1px solid rgba(255,107,53,.2)}
+.b-badge{background:rgba(249,83,198,.15);color:#f953c6;border:1px solid rgba(249,83,198,.2)}
+.card h3{font-size:16px;font-weight:600;margin-bottom:10px;line-height:1.4}
+.card p{font-size:13px;color:#666;line-height:1.6;margin-bottom:20px}
+.btn{display:block;text-align:center;padding:12px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;transition:all .3s}
+.f-btn{background:linear-gradient(135deg,#ff6b35,#e85d04);color:#fff}
+.f-btn:hover{transform:scale(1.02);box-shadow:0 8px 25px rgba(255,107,53,.4)}
+.b-btn{background:linear-gradient(135deg,#f953c6,#b91d73);color:#fff}
+.b-btn:hover{transform:scale(1.02);box-shadow:0 8px 25px rgba(249,83,198,.4)}
+.pill{position:absolute;top:14px;right:14px;font-size:9px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:1px}
+.f-pill{background:#ff6b35;color:#fff}
+.b-pill{background:#f953c6;color:#fff}
+.stars-f{color:#ff6b35;font-size:12px;margin-bottom:8px}
+.stars-b{color:#f953c6;font-size:12px;margin-bottom:8px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);margin:10px 0}
+.footer{text-align:center;padding:40px 20px;color:#333;font-size:12px;border-top:1px solid rgba(255,255,255,.04);line-height:2}
+</style>
+</head>
+<body>
+
+<div class="tabs">
+  <button class="tab-btn fitness active" onclick="showPage('fitness')">💪 Fitness</button>
+  <button class="tab-btn beauty" onclick="showPage('beauty')">✨ Beauty</button>
+</div>
+
+<!-- FITNESS -->
+<div id="fitness" class="page active">
+  <div class="fitness-hero">
+    <div class="tag f-tag">✦ curated picks ✦</div>
+    <h1 class="hero-h1">Transform Your Body,<br><span class="f-span">Elevate Your Life</span></h1>
+    <p class="hero-p">Hand-picked fitness programs that actually work — tested and approved for women serious about results.</p>
+    <p class="disclosure">⚡ Affiliate disclosure: Links may earn me a small commission at no extra cost to you.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span style="font-size:24px">🔥</span><h2>Weight Loss Programs</h2><div class="sline f-line"></div></div>
+    <div class="grid">
+      <div class="card f-card">
+        <span class="pill f-pill">HOT</span>
+        <div class="badge f-badge">🏆 Best Seller</div>
+        <div class="stars-f">★★★★★</div>
+        <h3>Product Name Here</h3>
+        <p>Write 1-2 lines. Talk about the result — make her feel this is made for her.</p>
+        <a href="YOUR-DIGISTORE-LINK" class="btn f-btn">🔥 Get Instant Access</a>
+      </div>
+      <div class="card f-card">
+        <div class="badge f-badge">✨ Popular</div>
+        <div class="stars-f">★★★★★</div>
+        <h3>Product Name Here</h3>
+        <p>Write 1-2 lines. Talk about the result — make her feel this is made for her.</p>
+        <a href="YOUR-DIGISTORE-LINK" class="btn f-btn">🔥 Get Instant Access</a>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title"><span style="font-size:24px">💪</span><h2>Workout Programs</h2><div class="sline f-line"></div></div>
+    <div class="grid">
+      <div class="card f-card">
+        <div class="badge f-badge">🏠 Home Workout</div>
+        <div class="stars-f">★★★★★</div>
+        <h3>Product Name Here</h3>
+        <p>Write 1-2 lines. Talk about the result — make her feel this is made for her.</p>
+        <a href="YOUR-DIGISTORE-LINK" class="btn f-btn">💪 Start Today</a>
+      </div>
+      <div class="card f-card">
+        <span class="pill f-pill">NEW</span>
+        <div class="badge f-badge">🧘 Yoga & Mind</div>
+        <div class="stars-f">★★★★★</div>
+        <h3>Product Name Here</h3>
+        <p>Write 1-2 lines. Talk about the result — make her feel this is made for her.</p>
+        <a href="YOUR-DIGISTORE-LINK" class="btn f-btn">💪 Start Today</a>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title"><span style="font-size:24px">🥗</span><h2>Nutrition & Diet</h2><div class="sline f-line"></div></div>
+    <div class="grid">
+      <div class="card f-card">
+        <div class="badge f-badge">🥑 Keto</div>
+        <div class="stars-f">★★★★★</div>
+        <h3>Product Name Here</h3>
+        <p>Write 1-2 lines. Talk about the result — make her feel this is made for her.</p>
+        <a href="YOUR-DIGISTORE-LINK" class="btn f-btn">🥗 Learn More</a>
+      </div>
+      <div class="card f-card">
+        <div class="badge f-badge">🍓 Smoothie Diet</div>
+        <div class="stars-f">★★★★★</div>
+        <h3>Product Name Here</h3>
+        <p>Write 1-2 lines. Talk about the result — make her feel this is made for her.</p>
+        <a href="YOUR-DIGISTORE-LINK" class="btn f-btn">🥗 Learn More</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">💪 Curated with love for women who want to be their best selves<br>*This page contains affiliate links.*</div>
+</div>
+
+<!-- BEAUTY -->
+<div id="beauty" class="page">
+  <div class="beauty-hero">
+    <div class="tag b-tag">✦ beauty obsessed ✦</div>
+    <h1 class="hero-h1">Glow Up, Level Up,<br><span class="b-span">Show Up</span></h1>
+    <p class="hero-p">Beauty products and guides every girl needs — because you deserve to feel stunning every single day.</p>
+    <p class="disclosure">💕 Affiliate disclosure: Links may earn me a small commission at no extra cost to you.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span style="font-size:24px">🧴</span><h2>Skincare Routines</h2><div class="sline b-line"></div></div>
+    <div class="grid">
+      <div class="card b-card">
+        <span class="pill b-pill">VIRAL</span>
+        <div class="badge b-badge">✨ Glowing Skin</div>
+        <div class="stars-b">★★★★★</div>
+        <h3>Product Name Here</h3>
+        <p>Write 1-2 lines. Talk about the glow, the confidence — make her want it.</p>
+        <a href="YOUR-DIGISTORE-LINK" class="btn b-btn">✨ Shop Now</a>
+      </div>
+      <div class="card b-card">
+        <div class="badge b-badge">🌙 Anti-Aging</div>
+        <div class="stars-b">★★★★★</div>
+        <h3>Product Name Here</h3>
+        <p>Write 1-2 lines. Talk about the glow, the confidence — make her want it.</p>
+        <a href="YOUR-DIGISTORE-LINK" class="btn b-btn">✨ Shop Now</a>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title"><span style="font-size:24px">💄</span><h2>Makeup & Tutorials</h2><div class="sline b-line"></div></div>
+    <div class="grid">
+      <div class="card b-card">
+        <div class="badge b-badge">💋 Must Have</div>
+        <div class="stars-b">★★★★★</div>
+        <h3>Product Name Here</h3>
+        <p>Write 1-2 lines. Talk about the glow, the confidence — make her want it.</p>
+        <a href="YOUR-DIGISTORE-LINK" class="btn b-btn">💄 Get the Look</a>
+      </div>
+      <div class="card b-card">
+        <span class="pill b-pill">TRENDING</span>
+        <div class="badge b-badge">🎨 Tutorial</div>
+        <div class="stars-b">★★★★★</div>
+        <h3>Product Name Here</h3>
+        <p>Write 1-2 lines. Talk about the glow, the confidence — make her want it.</p>
+        <a href="YOUR-DIGISTORE-LINK" class="btn b-btn">💄 Get the Look</a>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title"><span style="font-size:24px">🛁</span><h2>Self Care & Wellness</h2><div class="sline b-line"></div></div>
+    <div class="grid">
+      <div class="card b-card">
+        <div class="badge b-badge">🌸 Self Care</div>
+        <div class="stars-b">★★★★★</div>
+        <h3>Product Name Here</h3>
+        <p>Write 1-2 lines. Talk about the glow, the confidence — make her want it.</p>
+        <a href="YOUR-DIGISTORE-LINK" class="btn b-btn">🛁 Treat Yourself</a>
+      </div>
+      <div class="card b-card">
+        <div class="badge b-badge">💆 Relaxation</div>
+        <div class="stars-b">★★★★★</div>
+        <h3>Product Name Here</h3>
+        <p>Write 1-2 lines. Talk about the glow, the confidence — make her want it.</p>
+        <a href="YOUR-DIGISTORE-LINK" class="btn b-btn">🛁 Treat Yourself</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">✨ Curated with love for every girl who deserves to feel beautiful<br>*This page contains affiliate links.*</div>
+</div>
+
+<script>
+function showPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+  document.getElementById(p).classList.add('active');
+  document.querySelector('.tab-btn.'+p).classList.add('active');
+}
+</script>
+</body>
+</html>
