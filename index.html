@@ -59,9 +59,186 @@ body{font-family:'Poppins',sans-serif;background:#0f0f0f;color:#fff}
 .stars-b{color:#f953c6;font-size:12px;margin-bottom:8px}
 .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);margin:10px 0}
 .footer{text-align:center;padding:40px 20px;color:#333;font-size:12px;border-top:1px solid rgba(255,255,255,.04);line-height:2}
+
+/* ============================================
+   EXIT-INTENT POPUP STYLES
+   ============================================ */
+#exit-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.82);
+  backdrop-filter: blur(6px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeInOverlay 0.3s ease;
+}
+#exit-overlay.show {
+  display: flex;
+}
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+#exit-popup {
+  background: linear-gradient(135deg, #1a0a00, #1a001a);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 40px 32px;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  animation: popupSlideUp 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+}
+@keyframes popupSlideUp {
+  from { transform: translateY(40px) scale(0.95); opacity: 0; }
+  to   { transform: translateY(0) scale(1);      opacity: 1; }
+}
+#exit-popup .close-btn {
+  position: absolute;
+  top: 14px; right: 16px;
+  background: rgba(255,255,255,0.06);
+  border: none;
+  color: #666;
+  font-size: 18px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  line-height: 32px;
+  transition: all 0.2s;
+}
+#exit-popup .close-btn:hover {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+}
+.popup-emoji { font-size: 44px; margin-bottom: 14px; display: block; animation: wobble 2s ease-in-out infinite; }
+@keyframes wobble {
+  0%,100% { transform: rotate(-5deg); }
+  50%      { transform: rotate(5deg); }
+}
+.popup-tag {
+  display: inline-block;
+  background: linear-gradient(135deg,rgba(255,107,53,.2),rgba(249,83,198,.2));
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 4px 16px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #f7c59f;
+  margin-bottom: 16px;
+}
+#exit-popup h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 4vw, 28px);
+  line-height: 1.25;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg,#ff6b35,#f953c6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+#exit-popup p {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.7;
+  margin-bottom: 28px;
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* === CPАGRIP script render zone === */
+#popup-locker-zone {
+  margin-bottom: 16px;
+}
+/* Fallback button — CPAGrip script add karne ke baad ye remove kar sakte ho */
+#popup-fallback-btn {
+  display: inline-block;
+  background: linear-gradient(135deg,#ff6b35,#f953c6);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 36px;
+  border-radius: 50px;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 30px rgba(255,107,53,0.35);
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+}
+#popup-fallback-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 12px 40px rgba(249,83,198,0.5);
+}
+.popup-skip {
+  font-size: 11px;
+  color: #444;
+  cursor: pointer;
+  letter-spacing: 1px;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  transition: color 0.2s;
+}
+.popup-skip:hover { color: #777; }
+/* Mobile tweaks */
+@media(max-width:480px){
+  #exit-popup { padding: 32px 20px; }
+}
 </style>
 </head>
 <body>
+
+<!-- =============================================
+     EXIT-INTENT POPUP
+     ============================================= -->
+<div id="exit-overlay">
+  <div id="exit-popup">
+    <button class="close-btn" onclick="closePopup()">✕</button>
+    <span class="popup-emoji">🎁</span>
+    <div class="popup-tag">✦ Wait — Free Gift ✦</div>
+    <h2>Before You Go,<br>Claim Your Freebie!</h2>
+    <p>Complete a quick step to unlock a <strong style="color:#f7c59f">free bonus</strong> — takes less than 60 seconds!</p>
+
+    <!-- =============================================
+         👇 CPАGRIP LOCKER SCRIPT YAHAN PASTE KARO
+         Niche wale fallback button ko hata do jab
+         CPAGrip script add karo
+         ============================================= -->
+    <div id="popup-locker-zone">
+
+      <script type="text/javascript">var lck = false;</script>
+      <script type="text/javascript" src="https://ridefiles.net/script_include.php?id=1880628"></script>
+      <script type="text/javascript">
+        if(!lck){
+          // Page redirect ki jagah popup mein dikhayenge
+          document.getElementById('popup-fallback-btn').style.display = 'inline-block';
+        }
+      </script>
+
+      <!-- Fallback visible button -->
+      <a id="popup-fallback-btn" href="https://ridefiles.net/help/ablk.php?lkt=1" target="_blank">
+        🔓 Unlock Free Bonus Now
+      </a>
+
+    </div>
+    <!-- ============================================= -->
+
+    <br><br>
+    <button class="popup-skip" onclick="closePopup()">No thanks, I'll skip the freebie</button>
+  </div>
+</div>
+
+<!-- =============================================
+     MAIN PAGE (unchanged)
+     ============================================= -->
 
 <div class="tabs">
   <button class="tab-btn fitness active" onclick="showPage('fitness')">💪 Fitness</button>
@@ -91,8 +268,8 @@ body{font-family:'Poppins',sans-serif;background:#0f0f0f;color:#fff}
       <div class="card f-card">
         <div class="badge f-badge">✨ Popular</div>
         <div class="stars-f">★★★★★</div>
-        <h3>WEIGHT LOSS PROJECT - The complete guide to a lasting transformation </h3>
-        <p>A serious, accessible, and deeply human program created for those who want to end the cycle of temporary diets and finally understand what’s really blocking their weight loss.</p>
+        <h3>WEIGHT LOSS PROJECT - The complete guide to a lasting transformation</h3>
+        <p>A serious, accessible, and deeply human program created for those who want to end the cycle of temporary diets and finally understand what's really blocking their weight loss.</p>
         <a href="https://www.digistore24.com/redir/623584/rahulgupta848402f10/" class="btn f-btn">🔥 Get Instant Access</a>
       </div>
     </div>
@@ -141,7 +318,7 @@ body{font-family:'Poppins',sans-serif;background:#0f0f0f;color:#fff}
     </div>
   </div>
 
-  <div class="footer">💪 Curated with love for women who want to be their best selves<br>*This page contains affiliate links.*</div>
+  <div class="footer">💪 Curated with love for women who want to be their best selves<br>This page contains affiliate links.</div>
 </div>
 
 <!-- BEAUTY -->
@@ -217,16 +394,50 @@ body{font-family:'Poppins',sans-serif;background:#0f0f0f;color:#fff}
     </div>
   </div>
 
-  <div class="footer">✨ Curated with love for every girl who deserves to feel beautiful<br>*This page contains affiliate links.*</div>
+  <div class="footer">✨ Curated with love for every girl who deserves to feel beautiful<br>This page contains affiliate links.</div>
 </div>
 
 <script>
+// ============ TAB SWITCHING ============
 function showPage(p){
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
   document.getElementById(p).classList.add('active');
   document.querySelector('.tab-btn.'+p).classList.add('active');
 }
+
+// ============ EXIT-INTENT POPUP LOGIC ============
+var popupShown = false;
+
+function showPopup(){
+  if(popupShown) return;
+  popupShown = true;
+  document.getElementById('exit-overlay').classList.add('show');
+}
+
+function closePopup(){
+  document.getElementById('exit-overlay').classList.remove('show');
+}
+
+// Desktop — mouse leaves top of window
+document.addEventListener('mouseleave', function(e){
+  if(e.clientY <= 10) showPopup();
+});
+
+// Mobile — back button / page hide event
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'hidden') showPopup();
+});
+
+// Mobile fallback — after 40 seconds automatically show
+setTimeout(function(){
+  showPopup();
+}, 40000);
+
+// Close on overlay background click
+document.getElementById('exit-overlay').addEventListener('click', function(e){
+  if(e.target === this) closePopup();
+});
 </script>
 </body>
 </html>
